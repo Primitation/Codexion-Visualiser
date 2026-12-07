@@ -4,11 +4,14 @@ A full-screen terminal viewer that replays a codexion run and checks its
 log against the subject's rules. It is built like the FlyIn viewer (same
 layers, same look) and uses only the Python standard library (3.7+).
 
-It is a development tool and is not part of the graded program.
+It is a development tool and is not part of the graded program. It lives
+in its own repository; Codexion's Makefile clones it into `visual/` the
+first time `make visual` runs.
 
 ## Usage
 
-From the project root, after `make`:
+From the Codexion project root, after `make` (and once `visual/` is
+cloned):
 
 ```sh
 python3 visual/visualize.py 5 800 200 200 200 5 10 edf          # run + view
