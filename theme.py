@@ -42,8 +42,6 @@ SPINNER = "⠋⠙⠹⠸⠼⠴⠦⠧⠇⠏"
 def _truecolor() -> bool:
     if os.environ.get("CODEXION_FORCE_256") == "1":
         return False
-    if "WT_SESSION" in os.environ:  # Windows Terminal: always truecolor
-        return True
     return os.environ.get("COLORTERM", "") in ("truecolor", "24bit")
 
 

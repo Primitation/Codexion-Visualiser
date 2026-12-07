@@ -109,13 +109,10 @@ class ViewerTest(unittest.TestCase):
         return Viewer(params, parse_log(text, params.coders))
 
     def test_parse_keys(self) -> None:
-        from term import parse_keys, parse_windows_keys
+        from term import parse_keys
         self.assertEqual(parse_keys("\x1b[C\x1b[D \t?\x0b\x1bq\r"),
                          [k.RIGHT, k.LEFT, k.SPACE, k.TAB, "?", k.CTRL_K,
                           k.ESC, "q", k.ENTER])
-        self.assertEqual(parse_windows_keys(
-            ["\xe0", "M", "\xe0", "K", "\x00", "G", " ", "\x1b", "\x0b"]),
-            [k.RIGHT, k.LEFT, k.HOME, k.SPACE, k.ESC, k.CTRL_K])
 
     def test_every_key_is_in_the_keymap_once(self) -> None:
         keys = [key for b in KEYMAP.bindings for key in b.keys]

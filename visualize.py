@@ -76,8 +76,7 @@ def print_checks(params: Params, line: Timeline) -> int:
 
 
 def main(argv: Optional[List[str]] = None) -> int:
-    # ✓ and the box characters even where the default is not UTF-8
-    # (a Windows pipe, for instance).
+    # ✓ and the box characters even where the default is not UTF-8.
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8")
     args = parse_args(argv)

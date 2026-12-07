@@ -23,8 +23,7 @@ make visual ARGS="5 800 200 200 200 5 10 edf"
 - Without `--log` it runs `./codexion` (or `--bin PATH`) and reads its output.
 - `--check` prints the result and every broken rule, then exits with 0 if
   the log is clean and 1 otherwise. It works without a terminal, on any OS.
-- The interactive viewer works on Linux and macOS (`termios`) and on Windows
-  (`msvcrt`, in Windows Terminal or a Windows 10+ console), in a terminal at
+- The interactive viewer works on Linux and macOS (`termios`), in a terminal at
   least 80×24. Truecolor is used when `COLORTERM=truecolor`, otherwise 256 colors.
 
 ## The screen
@@ -159,7 +158,7 @@ visualize.py   entry point: arguments, run codexion or read a log, --check
 timeline.py    the model: Params, parse_log, Replay (state + checks), Timeline
 theme.py       colors and styles (the only file with hex values)
 canvas.py      drawing surface: styled cells, one write per frame
-term.py        raw terminal: alternate screen, keys (termios or msvcrt)
+term.py        raw terminal: alternate screen, keys (termios)
 keymap.py      bindings shared by hints, help and palette
 molecules.py   frame, gauge, key hints, rows
 hub_view.py    Hub panel: ring of tiles or grid
